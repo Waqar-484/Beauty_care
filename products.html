@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Products | SIMPLON</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #f06dc2;
+            --soft-pink: #fdf2f7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcfcfc;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--primary-pink) !important;
+        }
+
+        /* Tabs Styling */
+        .nav-pills .nav-link {
+            color: #c584bb;
+            border-radius: 30px;
+            padding: 10px 25px;
+            margin: 5px;
+            background: white;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-pink);
+            color: white;
+            border-color: var(--primary-pink);
+            box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+        }
+
+        /* Product Card Styling */
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s;
+            background: white;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .price-tag {
+            color: var(--primary-pink);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .btn-add-order {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            width: 100%;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-add-order:hover {
+            background: #e8378c;
+            transform: scale(1.02);
+        }
+
+        /* Floating Cart */
+        .cart-container {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 0.9rem;
+        }
+
+        .total-box {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f6b5eb;
+        }
+    </style>
+</head>
+
+<body>
+
+     <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">SIMPLON Beauty Care</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about us.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <h2 class="fw-bold mb-4">Our Beauty Catalog</h2>
+
+                <ul class="nav nav-pills mb-5 justify-content-start" id="pills-tab" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill"
+                            data-bs-target="#tab-makeup">Makeup Kits</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-hair">Hair
+                            Care</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-nails">Nail
+                            Paints</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill"
+                            data-bs-target="#tab-jewellery">Jewellery</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill"
+                            data-bs-target="#tab-upcoming">Upcoming</button></li>
+                </ul>
+
+                <div class="tab-content" id="pills-tabContent">
+
+                    <div class="tab-pane fade show active" id="tab-makeup">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card product-card shadow-sm">
+                                    <div class="img-container">
+                                        <img src="img/Luxury Matte Lipstick.jpg"
+                                            class="product-img" alt="Lipstick">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold">Luxury Matte Lipstick</h5>
+                                        <p class="price-tag">Rs. 1,200</p>
+                                        <button class="btn-add-order" onclick="addToCart('Matte Lipstick', 1200)">Add to
+                                            Order</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card product-card shadow-sm">
+                                    <div class="img-container">
+                                        <img src="img/Professional Blush Kit.jpg"
+                                            class="product-img" alt="Blush">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold">Professional Blush Kit</h5>
+                                        <p class="price-tag">Rs. 3,500</p>
+                                        <button class="btn-add-order" onclick="addToCart('Blush Kit', 3500)">Add to
+                                            Order</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-hair">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card product-card shadow-sm">
+                                    <div class="img-container">
+                                        <img src="img/parfum AI.jpg"
+                                            class="product-img" alt="Serum">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold">Argan Hair Oil</h5>
+                                        <p class="price-tag">Rs. 2,100</p>
+                                        <button class="btn-add-order" onclick="addToCart('Argan Oil', 2100)">Add to
+                                            Order</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-nails">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card product-card shadow-sm">
+                                    <div class="img-container">
+                                        <img src="img/💜 Purple Ombre Almond Nails ✨ Gradient Plum Nail Design _ Elegant Trendy Nail Inspo.jpg"
+                                            class="product-img" alt="Nails">
+                                    </div>
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold">Glossy Nail Art Set</h5>
+                                        <p class="price-tag">Rs. 850</p>
+                                        <button class="btn-add-order" onclick="addToCart('Nail Art Set', 850)">Add to
+                                            Order</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="tab-upcoming">
+                        <div class="text-center py-5">
+                            <h4 class="text-muted">Coming Soon: Wedding Kits & Jewellery</h4>
+                            <p>We are launching our premium wedding collection next month!</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 mt-5 mt-lg-0">
+                <div class="cart-container shadow">
+                    <h4 class="fw-bold mb-4">My Order Details</h4>
+                    <div id="cart-list">
+                        <p class="text-center text-muted py-3">Your cart is empty</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Total Amount:</span>
+                            <span class="total-box text-pink">Rs. <span id="cart-total">0</span></span>
+                        </div>
+                        <button class="btn btn-dark w-100 mt-4 py-3 rounded-pill" onclick="checkout()">Place Order
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let cartItems = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cartItems.push({ name, price });
+            total += price;
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-list');
+            const totalDisplay = document.getElementById('cart-total');
+
+            if (cartItems.length === 0) {
+                list.innerHTML = `<p class="text-center text-muted py-3">Your cart is empty</p>`;
+            } else {
+                list.innerHTML = cartItems.map(item => `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span class="fw-bold">Rs. ${item.price}</span>
+                    </div>
+                `).join('');
+            }
+
+            totalDisplay.innerText = total.toLocaleString();
+        }
+
+        function checkout() {
+            if (cartItems.length === 0) {
+                alert("Please add some beauty products first!");
+            } else {
+                alert(`Thank you for shopping! \nYour order for Rs. ${total} has been received.`);
+                cartItems = [];
+                total = 0;
+                renderCart();
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

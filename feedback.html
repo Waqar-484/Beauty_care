@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | SIMPLON Beauty Care</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- jQuery + Validation Plugin -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+    <style>
+        :root {
+            --primary-pink: #d63384;
+            --soft-pink: #fdf2f7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--primary-pink) !important;
+        }
+
+        .feedback-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background: white;
+            padding: 40px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #eee;
+            margin-bottom: 5px;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(214, 51, 132, 0.1);
+            border-color: var(--primary-pink);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            width: 100%;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #b02a6b;
+            transform: translateY(-2px);
+        }
+
+        .contact-info-box {
+            background: var(--primary-pink);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            height: 100%;
+        }
+
+        footer {
+            background-color: hsl(326, 83%, 84%);
+            color: white;
+        }
+
+        /* Validation Error Style */
+        label.error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<html>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="about us.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container my-5 py-5">
+        <div class="row g-5 align-items-stretch">
+
+            <div class="col-lg-5">
+                <div class="contact-info-box">
+                    <h2 class="fw-bold mb-4">Get In Touch</h2>
+                    <p class="mb-5">Your beauty experience matters. Tell us what you love and how we can make it even
+                        better</p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="feedback-card">
+                    <h3 class="fw-bold mb-4 text-center">Share Your Experience</h3>
+
+                    <form id="feedbackForm">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Full Name</label>
+                            <input type="text" name="userName" class="form-control" placeholder="Enter your name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Email Address</label>
+                            <input type="email" name="userEmail" class="form-control" placeholder="name@example.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Your Message</label>
+                            <textarea name="userMessage" class="form-control" rows="5"
+                                placeholder="Write your feedback here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Submit Feedback</button>
+                    </form>
+
+                    <div id="successMsg" class="mt-4 alert alert-success text-center d-none"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center py-4">
+        <p class="mb-0">2026 SIMPLON Beauty Care. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#feedbackForm").validate({
+                rules: {
+                    userName: {
+                        required: true,
+                        minlength: 3
+                    },
+                    userEmail: {
+                        required: true,
+                        email: true
+                    },
+                    userMessage: {
+                        required: true,
+                        minlength: 10
+                    }
+                },
+                messages: {
+                    userName: {
+                        required: "Please enter your name",
+                        minlength: "Name must be at least 3 characters"
+                    },
+                    userEmail: {
+                        required: "Please enter your email",
+                        email: "Enter a valid email address"
+                    },
+                    userMessage: {
+                        required: "Please enter your message",
+                        minlength: "Message must be at least 10 characters"
+                    }
+                },
+
+                submitHandler: function (form) {
+                    const name = $("input[name='userName']").val();
+
+                    $("#feedbackForm").addClass("d-none");
+                    $("#successMsg")
+                        .removeClass("d-none")
+                        .html(`<h5>THANKYOU❤️, ${name}!</h5> Your Feedback help us grow.`);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
